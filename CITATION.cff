@@ -3,7 +3,7 @@ message: "If you use this work, please cite it as below."
 title: "vuza-canons: rhythmic tiling canons and the Coven-Meyerowitz T2 conjecture for lifts of the Tan-Zhang tiles"
 authors:
   - name: "MV2 of Munim, Inc."
-version: "0.10.0"
+version: "0.11.0"
 date-released: "2026-12-02"
 license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/vuza-canons"
@@ -11,9 +11,9 @@ abstract: >-
   Enumeration of Vuza canons and proofs, with machine-checked finite steps, about the open
   Coven-Meyerowitz T2 conjecture for tilings by lifts of Tan and Zhang's tiles with an unsupported
   cyclotomic divisor. Every such tiling satisfies T2 under exact conditions C1-C3. Where C3 fails, the one
-  remaining route is closed whenever p^(a-2) q^(b-2) <= r + 2 (version 0.10.0), so for the tiles with
-  p = 2, q = 3, r = 17 the least open period is 249696. Made by MV2 of Munim, Inc., with AI agents;
-  not yet refereed.
+  remaining route is closed for the tiles with p = 2, q = 3 whenever 2^(a-2) 3^(b-2) < 2r (version 0.11.0,
+  a joint count of the order-2^a and order-3^b coefficients), so the least open period of that family is
+  374544 = 2^4 3^4 17^2. Made by MV2 of Munim, Inc., with AI agents; not yet refereed.
 keywords:
   - integer tilings
   - Coven-Meyerowitz conjecture

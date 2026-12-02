@@ -1,0 +1,51 @@
+{
+ "version": "0.11.0",
+ "summary": {
+  "theorem": "p = 2, q = 3: the route Phi_{2^alpha 3^beta} | A (alpha, beta >= 3) is closed whenever 2^(a-2) 3^(b-2) < 2r",
+  "weights": [-1, 2],
+  "least_open_overall": 374544,
+  "newly_settled_below_2e6": 10,
+  "open_17_below_1e6": 5,
+  "violations": 0
+ },
+ "local": {
+  "ct_table": [
+   [[0], 1, 0, 0],
+   [[1, 5], 2, 3, 4],
+   [[0, 1, 4], 3, 0, 2],
+   [[0, 2, 5], 3, 0, 2],
+   [[0, 1, 3, 5], 4, 3, 0],
+   [[0, 1, 2, 4, 5], 5, 0, 4]
+  ],
+  "zero_table": [
+   [[], 0, 0],
+   [[0, 3], 2, 2],
+   [[1, 4], 2, 2],
+   [[2, 5], 2, 2],
+   [[0, 2, 4], 3, 3],
+   [[1, 3, 5], 3, 3],
+   [[0, 1, 3, 4], 4, 4],
+   [[0, 2, 3, 5], 4, 4],
+   [[1, 2, 4, 5], 4, 4],
+   [[0, 1, 2, 3, 4, 5], 0, 6]
+  ],
+  "g_free": true,
+  "violations": 0
+ },
+ "concrete": [
+  {"P": 216, "a": 3, "b": 3, "column_checks": 12096, "max_excess": 0, "ct_matches_model": true},
+  {"P": 648, "a": 3, "b": 4, "column_checks": 114048, "max_excess": 0, "ct_matches_model": true},
+  {"P": 1296, "a": 4, "b": 4, "column_checks": 461376, "max_excess": 0, "ct_matches_model": true}
+ ],
+ "least_open": [
+  [17, 374544, 4, 4],
+  [19, 623808, 6, 3],
+  [23, 914112, 6, 3],
+  [29, 2179872, 5, 4],
+  [31, 2490912, 5, 4],
+  [37, 4731264, 7, 3]
+ ],
+ "least_open_overall": [374544, 17, 4, 4, 2],
+ "newly_settled_below_2e6": [249696, 311904, 467856, 685584, 1089936, 1245456, 1453248, 1634904, 1660608, 1868184],
+ "open_17_below_1e6": [374544, 499392, 561816, 749088, 998784]
+}

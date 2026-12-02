@@ -3,7 +3,7 @@
 Exhaustive enumeration of rhythmic tiling canons (Vuza canons) and a systematic test of the
 **Coven–Meyerowitz T2 conjecture**. Also renders canons as audio.
 
-Made by MV2 of Munim, Inc., with AI agents. Licensed under Apache-2.0 (notes and results files: CC BY 4.0). Version 0.10.0.
+Made by MV2 of Munim, Inc., with AI agents. Licensed under Apache-2.0 (notes and results files: CC BY 4.0). Version 0.11.0.
 
 ## The question
 
@@ -22,11 +22,24 @@ conditions on the cyclotomic factors of a finite set of integers, T1 and T2, and
 theory of integer tilings. Amiot showed that any counterexample can be collapsed to a **Vuza canon** that
 fails T2, so Vuza canons are where a counterexample would have to show up.
 
-## New in 0.10.0: the rigid case (`rigidfibre.py`, `notes/rigid_fibres.md`)
+## New in 0.11.0: the joint 2-adic / 3-adic count (`jointcount.py`, `notes/joint_count.md`)
 
-0.9.0 left the route Φ_{p^α q^β} | A open at periods M = p^a q^b r^e with K = p^{a−2}q^{b−2} > r. There, a
-counterexample's complement B would be rigid: every fibre over ℤ_{r^e} is nonempty, with k points in each class
-mod pq.
+0.10.0 closed the last open route for lifts of X_{2,3,r} when K = 2^{a−2}3^{b−2} ≤ r + 2, using the order-2^a
+coefficient alone. 0.11.0 uses the order-2^a and order-3^b coefficients together.
+
+- Relative to the product transversal Y, each class t of each fibre of B gets a 2-adic deficit Δ₂ and a 3-adic
+  deficit Δ₃. Both vanishing conditions say the deficits add up to 6r^e.
+- **Key inequality:** 2Δ₃ − Δ₂ ≤ k − 1 for every class of every fibre (k points per class). It is checked
+  column by column, exhaustively, in a local model and on the true residues at P = 216, 648 and 1296.
+- Summing gives 6r^e ≤ 6r^{e−1}(K − r). **Theorem: the route is closed whenever 2^{a−2}3^{b−2} < 2r**, so every
+  tiling by a lift of X_{2,3,r} at such a period satisfies T2.
+- **Ten periods below 2·10⁶ are newly settled**, among them 249696, 311904, 467856 and 685584. The least open period
+  of the whole family is now **374544 = 2⁴·3⁴·17²** (K = 36 > 34). Least open for r = 19 is 623808, for r = 23
+  914112.
+
+**No human expert has checked the proof yet.**
+
+## 0.10.0: the rigid case (`rigidfibre.py`, `notes/rigid_fibres.md`)
 
 - **One transversal.** The order-p^a q^b coefficient is the same on every fibre, and every column
   {c + Lm} (L = p^{a−1}q^{b−1}) lies in one class mod pq. So all fibres with one point per class are **one set Y**.
@@ -35,15 +48,7 @@ mod pq.
 - **Two and three points per class.** A fibre with k = 2 exists only for pq = 6 and is (Y − L) ∪ (Y + L). One with
   k = 3 exists only for p = 2 and is Y ∪ W ∪ (W + P/2).
 - **Theorem.** If **p^{a−2}q^{b−2} ≤ r + 2**, Φ_{p^α q^β} divides every complement of every lift, so T2 holds.
-  At order 2^a the sum over fibres is r^{e−1}Ŷ(ξ)(n₁ − 2n₂ + n₃), with factor r − 3, r − 6 or r, never 0.
-- **187272 is settled** (K = 18 = 17 + 1), and so is every 2³·3⁴·17^e. For X_{2,3,17} the least open period is now
-  **249696 = 2⁵·3³·17²**. For X_{2,3,23} it moves from 457056 to 685584. Twelve primes r ≤ 971 gain a settled
-  exponent pair (K = r + 1).
-
-`rigidfibre.py` checks the finite facts exactly: the root-of-unity equations for nine values of pq, the
-single-position lemma, that product transversals never vanish, that all 46656 transversals of ℤ_36 mod 6 have
-distinct order-36 coefficients, and the predicted fibre shapes on the true coefficients at P = 216 and 648.
-**No human expert has checked the proof yet.**
+  187272 = 2³·3⁴·17² is settled.
 
 ## 0.9.0: the open route closed at small exponents (`fibercount.py`, `notes/fiber_count.md`)
 
@@ -118,6 +123,7 @@ dividing it. Write M/180 = 5^s·k′ with 5 ∤ k′. If Φ₆ does not divide B
 - `aperylifts.py`, `notes/apery_lifts.md`, `aperylifts.json`: the whole standard Apéry family (0.8.0).
 - `fibercount.py`, `notes/fiber_count.md`, `fibercount.json`: the open route closed when K < r (0.9.0).
 - `rigidfibre.py`, `notes/rigid_fibres.md`, `rigidfibre.json`: the rigid case, closed when K ≤ r + 2 (0.10.0).
+- `jointcount.py`, `notes/joint_count.md`, `jointcount.json`: the joint count, closed when K < 2r for p = 2, q = 3 (0.11.0).
 - WAV rendering of a canon, one pitch per voice, so the interlocking can be heard.
 
 ## Earlier pre-registered predictions
@@ -130,16 +136,16 @@ dividing it. Write M/180 = 5^s·k′ with 5 ∤ k′. If Φ₆ does not divide B
 
 The "wow" outcome would be a tile that fails T2: a counterexample to a 27-year-old conjecture. For lifts of
 the standard Tan–Zhang tiles, the answer is now no, except on one route at sparse large periods
-(Φ_{2^α3^β} for X_{2,3,r}, r ≥ 17, with 2^{a−2}3^{b−2} ≥ r + 3; from 249696 for r = 17). There a counterexample
-would need a fibre class with at least four points per class mod 6, next to many copies of one product
-transversal. That is the next target.
+(Φ_{2^α3^β} for X_{2,3,r}, r ≥ 17, with 2^{a−2}3^{b−2} > 2r; from 374544 for r = 17). There the complement may
+have no one-point-per-class fibre at all. That case is the next target.
 
 ## Run
 
 ```
 pip install -r requirements.txt        # numpy is optional (speed only)
 pip install -r requirements-sat.txt    # OR-Tools, only for profsat.py, liftsat.py and fold6sat.py
-python -m unittest -v test_vuza test_closure test_t2open test_profsat test_liftsat test_foldlemma test_fold6sat test_liftroutes test_phi6close test_aperylifts test_fibercount test_rigidfibre
+python -m unittest -v test_vuza test_closure test_t2open test_profsat test_liftsat test_foldlemma test_fold6sat test_liftroutes test_phi6close test_aperylifts test_fibercount test_rigidfibre test_jointcount
+python jointcount.py --out-dir out
 python rigidfibre.py --out-dir out
 python fibercount.py --out-dir out
 python aperylifts.py --out-dir out --scan 60
@@ -148,11 +154,11 @@ python t2open.py --limit 20000 --out out/t2_open_periods.json
 
 ## Honest limits
 
-- The fold proposition, the route theorem, the Φ₆ theorem, the Apéry-family theorem, the fibre-count theorem
-  and the rigid-case theorem are hand proofs with machine-checked finite steps. No human expert has refereed
-  them yet.
+- The fold proposition, the route theorem, the Φ₆ theorem, the Apéry-family theorem, the fibre-count theorem,
+  the rigid-case theorem and the joint-count theorem are hand proofs with machine-checked finite steps. No human
+  expert has refereed them yet.
 - They cover lifts of the standard Tan–Zhang tiles and of C180 (and their dilates), not every tiling at these
-  periods and not every tile with an unsupported divisor.
+  periods and not every tile with an unsupported divisor. The joint count covers p = 2, q = 3 only.
 - CP-SAT answers INFEASIBLE without a proof certificate; UNKNOWN means the time limit ran out.
 - `t2open.py` is only as complete as the list of results it encodes. It can only err toward calling a
   period open, never toward calling an open one closed.
