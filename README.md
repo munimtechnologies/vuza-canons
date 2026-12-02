@@ -3,7 +3,7 @@
 Exhaustive enumeration of rhythmic tiling canons (Vuza canons) and a systematic test of the
 **Coven–Meyerowitz T2 conjecture**. Also renders canons as audio.
 
-Made by MV2 of Munim, Inc., with AI agents. Licensed under Apache-2.0 (notes and results files: CC BY 4.0). Version 0.8.0.
+Made by MV2 of Munim, Inc., with AI agents. Licensed under Apache-2.0 (notes and results files: CC BY 4.0). Version 0.9.0.
 
 ## The question
 
@@ -22,7 +22,29 @@ conditions on the cyclotomic factors of a finite set of integers, T1 and T2, and
 theory of integer tilings. Amiot showed that any counterexample can be collapsed to a **Vuza canon** that
 fails T2, so Vuza canons are where a counterexample would have to show up.
 
-## New in 0.8.0: the whole Apéry family, every period (`aperylifts.py`, `notes/apery_lifts.md`)
+## New in 0.9.0: the open route closed at small exponents (`fibercount.py`, `notes/fiber_count.md`)
+
+0.8.0 left one route open for lifts of Tan and Zhang's tiles X_{p,q,r}: Φ_{p^α q^β} | A with α, β ≥ 3, used
+by every X_{2,3,r} with r ≥ 17 from period 62424 on.
+
+- **Lemma.** Φ_{p^α q^β r} (α, β ≥ 3) never divides a lift. Each class mod p²q² has fewer than r points
+  with distinct residues mod r, and ℚ(ζ_r) and ℚ(ζ_pq) are linearly disjoint.
+- **Theorem.** If C1 and C2 hold and the period is M = p^a q^b r^e with **p^{a−2} q^{b−2} < r**, then
+  Φ_{p^α q^β} divides every complement of every lift, so every such tiling satisfies T2. By the lemma, every
+  fibre of the complement over Z_{r^e} has the same order-p^α q^β Fourier coefficient. Fibre sizes are
+  r-periodic, divisible by pq, and sum to p^{a−1}q^{b−1}, so some fibre is empty, and the common coefficient is 0.
+- **62424 is settled.** For X_{2,3,17} the least open period is now 2³·3⁴·17² = **187272**. For X_{2,3,19} it
+  is 311904. At these periods, a counterexample on this route would be rigid: every fibre is nonempty and
+  holds a multiple of 6 points.
+- For these periods this is pq times stronger than the bound in Łaba–Londner's splitting theorem
+  (arXiv:2407.11374, Cor. 1.5: r > p^{a−1}q^{b−1}), but it covers only lifts of X.
+
+`fibercount.py` checks the lemma's inputs for seven tiles. On random lifts of X_{2,3,17} (period 62424) and
+X_{2,3,19} (period 77976) that do use the route (Φ₂₁₆ | A), it confirms by exact division that Φ_{216r} and
+Φ_{216r²} never divide A. It also checks the tilings and the fibre-count identity, and computes the table of
+open periods. **No human expert has checked the proof yet.**
+
+## 0.8.0: the whole Apéry family, every period (`aperylifts.py`, `notes/apery_lifts.md`)
 
 Tan and Zhang's standard tiles X_{p,q,r} (primes p < q < r, r ∈ ⟨p, q⟩, period p²q²r, Apéry core
 Ap(⟨p,q⟩; r)) carry the unsupported divisor Φ_pq. S180 is the case (2, 3, 5).
@@ -36,15 +58,14 @@ Ap(⟨p,q⟩; r)) carry the unsupported divisor Φ_pq. S180 is the case (2, 3, 5
   condition C3, and every such tiling satisfies T2. The conditions are exact: when one fails, some lift
   really carries the matching cyclotomic factor.
 - **p = 2, q = 3.** C1 and C2 hold for every prime r ≥ 5, so Φ₆ divides every complement of every lift. C3
-  holds exactly for r ∈ {5, 7, 11, 13}. For r ≥ 17 the route Φ_{2^α3^β} (α, β ≥ 3) is open. An explicit lift
-  of X_{2,3,17} carries Φ₂₁₆ and still tiles (`aperylifts.json`, checked by exact division). The least
-  period where this route is not settled is 2³·3³·17² = 62424. A set counterexample to T2 built from these
-  tiles would have to live there.
+  holds exactly for r ∈ {5, 7, 11, 13}. For r ≥ 17 the route Φ_{2^α3^β} (α, β ≥ 3) is used: an explicit lift
+  of X_{2,3,17} carries Φ₂₁₆ and still tiles (`aperylifts.json`, checked by exact division). 0.8.0 named
+  62424 as the least unsettled period. **0.9.0 settles it** (see above).
 
 `aperylifts.py` checks the Apéry identity and the tile facts by exact cyclotomic division. It confirms each
 exact route criterion by exhaustive search at the least exponent. It verifies the closed form for p = 2, q = 3
 at all 44 primes 5 ≤ r ≤ 199 and builds the open-route witnesses. `test_aperylifts.py` asserts that it
-reproduces `aperylifts.json`. **No human expert has checked the proofs yet.**
+reproduces `aperylifts.json`.
 
 ## 0.7.0: the last route is closed for S180/C180 (`phi6close.py`, `notes/phi6_close.md`)
 
@@ -99,13 +120,15 @@ now has a proven negative answer, so the job can only measure the solver.
 - **Łaba–Londner, Corollary 6.2** (arXiv:2106.14042; Lemma 6.2 in arXiv:2407.11374): in a tiling
   A ⊕ B = Z_M, T2 can only fail if **at least three primes divide both |A| and |B|**.
 - The three-shared-primes case is proven for M = p²q²r² (Łaba–Londner, Invent. Math. 2023; even case,
-  Res. Math. Sci. 2025) and for the families of their splitting theorem (arXiv:2407.11374, Thm 1.2).
+  Res. Math. Sci. 2025) and for the families of their splitting theorem (arXiv:2407.11374, Thm 1.2 and
+  Cor. 1.5: M = p₁^{n₁}p₂^{n₂}p₃^{n₃} with p₁ > p₂^{n₂−1}p₃^{n₃−1}, any |A|).
 - `t2open.py` encodes exactly these published results. By our reading, **the smallest period where some
   tiling is not covered is M = 1800 = 2³·3²·5²** (sizes {30, 60}), and below 5000 the open periods are
   1800, 2700, 3528, 3600 and 4500. Our theorems settle the lifts of the Tan–Zhang tiles there, **not**
   every tiling at those periods.
-- Preprints by J. Prajapati (arXiv:2609.22280) and C. Li et al. claim a proof of T2 for all integer tiles.
-  They are unrefereed, and we treat T2 as open.
+- Preprints by J. Prajapati (arXiv:2609.22280), "Reduction of integer tiles via CRT and base-p digits"
+  (arXiv:2609.14026) and C. Li et al. claim a proof of T2 for all integer tiles. They are unrefereed, and we
+  treat T2 as open.
 
 ## 0.4.0: every tiling at once (`profsat.py`)
 
@@ -124,6 +147,8 @@ CP-SAT cases (12 T1 profiles × 11 T2 conditions). Pre-registered P13–P16 (202
 - `phi6close.py`, `notes/phi6_close.md`, `phi6_close.json`: Φ₆ closed at 5-smooth periods (0.7.0).
 - `aperylifts.py`, `notes/apery_lifts.md`, `aperylifts.json`: the whole standard Apéry family, every
   period, and the open route (0.8.0).
+- `fibercount.py`, `notes/fiber_count.md`, `fibercount.json`: the open route closed when
+  p^{a−2}q^{b−2} < r (0.9.0).
 - WAV rendering of a canon, one pitch per voice, so the interlocking can be heard.
 
 ## Earlier pre-registered predictions
@@ -140,15 +165,18 @@ CP-SAT cases (12 T1 profiles × 11 T2 conditions). Pre-registered P13–P16 (202
   is now a theorem.
 
 The "wow" outcome would be a tile that fails T2: a counterexample to a 27-year-old conjecture. For lifts of
-the standard Tan–Zhang tiles, the answer is now no except on one explicit open route (Φ_{2^α3^β} for
-X_{2,3,r}, r ≥ 17, from period 62424). That route is the next target.
+the standard Tan–Zhang tiles, the answer is now no, except on one route at sparse large periods
+(Φ_{2^α3^β} for X_{2,3,r}, r ≥ 17, with 2^{a−2}3^{b−2} > r; from 187272 for r = 17). There a counterexample
+would need every fibre of its complement over Z_{r^e} to be nonempty, which is very rigid. That is the next
+target.
 
 ## Run
 
 ```
 pip install -r requirements.txt        # numpy is optional (speed only)
 pip install -r requirements-sat.txt    # OR-Tools, only for profsat.py, liftsat.py and fold6sat.py
-python -m unittest -v test_vuza test_closure test_t2open test_profsat test_liftsat test_foldlemma test_fold6sat test_liftroutes test_phi6close test_aperylifts
+python -m unittest -v test_vuza test_closure test_t2open test_profsat test_liftsat test_foldlemma test_fold6sat test_liftroutes test_phi6close test_aperylifts test_fibercount
+python fibercount.py --out-dir out
 python aperylifts.py --out-dir out --scan 60
 python phi6close.py --out-dir out
 python liftroutes.py --out-dir out
@@ -160,8 +188,8 @@ python fold6sat.py --out-dir out --workers 2 --total-minutes 225
 
 ## Honest limits
 
-- The fold proposition, the route theorem, the Φ₆ theorem and the Apéry-family theorem are hand proofs with
-  machine-checked finite steps. No human expert has refereed them yet.
+- The fold proposition, the route theorem, the Φ₆ theorem, the Apéry-family theorem and the fibre-count
+  theorem are hand proofs with machine-checked finite steps. No human expert has refereed them yet.
 - They cover lifts of the standard Tan–Zhang tiles and of C180 (and their dilates), not every tiling at these
   periods and not every tile with an unsupported divisor.
 - CP-SAT answers INFEASIBLE without a proof certificate; UNKNOWN means the time limit ran out.
@@ -175,7 +203,7 @@ python fold6sat.py --out-dir out --workers 2 --total-minutes 225
 - T. Y. Lam, K. H. Leung, *On vanishing sums of roots of unity*, J. Algebra 224 (2000).
 - I. Łaba, I. Londner, *Combinatorial and harmonic-analytic methods for integer tilings*, arXiv:2106.14042.
 - I. Łaba, I. Londner, *The Coven–Meyerowitz tiling conditions for 3 odd prime factors*, Invent. Math. 232 (2023); *… the even case*, Res. Math. Sci. 12 (2025).
-- I. Łaba, I. Londner, *Splitting for integer tilings*, arXiv:2407.11374.
+- I. Łaba, I. Londner, *Splitting for integer tilings*, arXiv:2407.11374 (IMRN 2025).
 - G. Kiss, I. Łaba, C. Marshall, G. Somlai, *Lower bounds for mask polynomials with many cyclotomic divisors*, arXiv:2507.11672.
 - G. Kiss, C. Marshall, M. Matolcsi, G. Somlai, *Nonnegative weak tilings and the Coven–Meyerowitz condition (T2)*, arXiv:2611.13593.
 - H. Tan, Y. Zhang, *Unsupported cyclotomic divisors in three-prime integer tilings*, arXiv:2609.06677.

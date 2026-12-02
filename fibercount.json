@@ -1,0 +1,53 @@
+{
+ "version": "0.9.0",
+ "about": "vuza-canons 0.9.0, 2026-12-02. Hand-written reference values for fibercount.py; test_fibercount.py asserts that the code reproduces every field below. Made by MV2 of Munim, Inc., with AI agents. CC BY 4.0. Proof: notes/fiber_count.md. No human expert has checked it yet.",
+ "premise": {
+  "2,3,5": {"classes": 24, "max_class": 2, "distinct_mod_r": true, "below_r": true},
+  "2,3,7": {"classes": 30, "max_class": 2, "distinct_mod_r": true, "below_r": true},
+  "2,3,11": {"classes": 36, "max_class": 3, "distinct_mod_r": true, "below_r": true},
+  "2,3,13": {"classes": 36, "max_class": 3, "distinct_mod_r": true, "below_r": true},
+  "2,3,17": {"classes": 36, "max_class": 4, "distinct_mod_r": true, "below_r": true},
+  "2,3,19": {"classes": 36, "max_class": 4, "distinct_mod_r": true, "below_r": true},
+  "2,5,7": {"classes": 60, "max_class": 2, "distinct_mod_r": true, "below_r": true}
+ },
+ "conditions": {
+  "2,3,5": {"C1": true, "C2": true, "C3": true},
+  "2,3,7": {"C1": true, "C2": true, "C3": true},
+  "2,3,11": {"C1": true, "C2": true, "C3": true},
+  "2,3,13": {"C1": true, "C2": true, "C3": true},
+  "2,3,17": {"C1": true, "C2": true, "C3": false},
+  "2,3,19": {"C1": true, "C2": true, "C3": false},
+  "2,5,7": {"C1": true, "C2": true, "C3": true}
+ },
+ "route_lifts": {
+  "2,3,17": {"M": 62424, "N": 216, "trials": 3, "phi_N": 3, "phi_Nr": 0, "phi_Nr2": 0,
+             "tiles_std": 3, "tiles_var": 3,
+             "sigma_var": [36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+             "sigma_periodic": true, "sigma_sum": 36, "sigma_pq_divides": true,
+             "phi_N_divides_B_var": true},
+  "2,3,19": {"M": 77976, "N": 216, "trials": 3, "phi_N": 3, "phi_Nr": 0, "phi_Nr2": 0,
+             "tiles_std": 3, "tiles_var": 3,
+             "sigma_var": [36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+             "sigma_periodic": true, "sigma_sum": 36, "sigma_pq_divides": true,
+             "phi_N_divides_B_var": true}
+ },
+ "least_open_23": {
+  "17": {"old": 62424, "new": 187272, "a": 3, "b": 4, "splitting_covers_old": false},
+  "19": {"old": 77976, "new": 311904, "a": 5, "b": 3, "splitting_covers_old": false},
+  "23": {"old": 114264, "new": 457056, "a": 5, "b": 3, "splitting_covers_old": false},
+  "29": {"old": 181656, "new": 1089936, "a": 4, "b": 4, "splitting_covers_old": false},
+  "31": {"old": 207576, "new": 1245456, "a": 4, "b": 4, "splitting_covers_old": false},
+  "37": {"old": 295704, "new": 2365632, "a": 6, "b": 3, "splitting_covers_old": true}
+ },
+ "open_17_below_1e6": [187272, 249696, 374544, 499392, 561816, 749088, 998784],
+ "summary": {
+  "lemma_premise_all": true,
+  "route_lifts_use_route": true,
+  "lemma_never_fails": true,
+  "gamma2_never_fails": true,
+  "all_tile": true,
+  "counting_identity": true,
+  "closes_62424": true,
+  "least_open_17": 187272
+ }
+}
