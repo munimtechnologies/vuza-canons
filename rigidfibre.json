@@ -1,0 +1,69 @@
+{
+ "version": "0.10.0",
+ "pairs": {
+  "6": [[1, 5]],
+  "10": [],
+  "14": [],
+  "15": [],
+  "21": [],
+  "22": [],
+  "26": [],
+  "33": [],
+  "35": []
+ },
+ "triples": {
+  "6": 2,
+  "10": 4,
+  "14": 6,
+  "15": 0,
+  "21": 0,
+  "22": 10,
+  "26": 12,
+  "33": 0,
+  "35": 0
+ },
+ "single_position": {
+  "2,3,3": {"positions": 4, "multisets": 20, "pass": 4, "all_single": true},
+  "2,3,4": {"positions": 8, "multisets": 120, "pass": 8, "all_single": true},
+  "2,5,3": {"positions": 4, "multisets": 56, "pass": 4, "all_single": true},
+  "3,2,3": {"positions": 9, "multisets": 45, "pass": 9, "all_single": true},
+  "3,2,4": {"positions": 27, "multisets": 378, "pass": 27, "all_single": true},
+  "3,5,3": {"positions": 9, "multisets": 1287, "pass": 9, "all_single": true},
+  "5,2,2": {"positions": 5, "multisets": 15, "pass": 5, "all_single": true}
+ },
+ "product_nonvanishing": {
+  "2,3": {"sets": 16, "vanish": 0},
+  "2,4": {"sets": 64, "vanish": 0},
+  "2,5": {"sets": 256, "vanish": 0},
+  "3,3": {"sets": 729, "vanish": 0},
+  "3,4": {"sets": 19683, "vanish": 0},
+  "5,2": {"sets": 3125, "vanish": 0}
+ },
+ "injective_36": {"transversals": 46656, "distinct": 46656},
+ "local_216": {"pairs": [1, 1, 1, 1, 1, 1], "forms_ok": true, "triples": [17, 17, 17, 17, 17, 17]},
+ "local_648": {"pairs": [1, 1, 1, 1, 1, 1], "forms_ok": true},
+ "config_factors_17": {"1": [14], "2": [11, 17]},
+ "least_open_23": {
+  "17": {"old": 187272, "new": 249696, "a": 5, "b": 3},
+  "19": {"old": 311904, "new": 311904, "a": 5, "b": 3},
+  "23": {"old": 457056, "new": 685584, "a": 4, "b": 4},
+  "29": {"old": 1089936, "new": 1089936, "a": 4, "b": 4},
+  "31": {"old": 1245456, "new": 1245456, "a": 4, "b": 4},
+  "37": {"old": 2365632, "new": 2365632, "a": 6, "b": 3}
+ },
+ "open_17_below_1e6": [249696, 374544, 499392, 561816, 749088, 998784],
+ "kplus1_23": [[17, 3, 4], [23, 5, 3], [47, 6, 3], [53, 3, 5], [71, 5, 4], [107, 4, 5], [191, 8, 3], [383, 9, 3], [431, 6, 5], [647, 5, 6], [863, 7, 5], [971, 4, 7]],
+ "summary": {
+  "pairs_only_pq6": true,
+  "triples_only_even": true,
+  "single_position_lemma": true,
+  "product_never_vanishes": true,
+  "transversal_injective_36": true,
+  "local_forms_ok": true,
+  "config_factors_nonzero": true,
+  "closes_187272": true,
+  "closes_457056": true,
+  "least_open_17": 249696,
+  "least_open_23": 685584
+ }
+}
